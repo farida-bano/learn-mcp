@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars and use your own random value. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Neon, pooled connection string of your dev branch.
+DATABASE_URL=replace-with-pooled-connection-string
+# npm run migrate reads a separate .env.migrate with
+# MIGRATE_DATABASE_URL=<direct connection string>
