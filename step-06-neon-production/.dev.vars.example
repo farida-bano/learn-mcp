@@ -1,0 +1,19 @@
+# Copy this file to .dev.vars and use your own random value. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Two other git-ignored files:
+# .env          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=<dev branch, stockroom_app, direct>
+# .env.migrate  MIGRATE_DATABASE_URL=<owner role, direct>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
