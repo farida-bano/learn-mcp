@@ -11,6 +11,7 @@ import { salesSummary } from "../src/tools/get-sales-summary";
 import { listOrders, listOrdersInput } from "../src/tools/list-orders";
 
 const A = "matrix-a";
+const B = "matrix-b";
 const TABLES = [
 	"public.categories",
 	"public.customers",

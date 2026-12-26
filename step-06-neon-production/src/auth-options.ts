@@ -11,8 +11,11 @@ export function authPlugins(
 		needsChoice: (userId: string) => Promise<boolean>;
 		chosen: (userId: string, orgId: unknown) => Promise<string>;
 	},
+) {
+	return [
 		// Signs access tokens and publishes the public keys (JWKS).
 		jwt(),
+		// The OAuth 2.1 server, set up for MCP.
 		mcp({
 			loginPage: "/login",
 			consentPage: "/consent",
