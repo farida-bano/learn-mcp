@@ -1,6 +1,2 @@
-// Built only from the verified token and the membership table, never from tool arguments.
-export type UserScope = {
-	orgId: string;
-	userId: string;
-	role: string;
-};
+// Built by resolveTenant from the verified token and D1, never from tool arguments.
+export type { TenantContext as UserScope } from "./tenant";

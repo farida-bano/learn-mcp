@@ -18,7 +18,7 @@ export function answerBusinessQuestion(server: McpServer, scope: UserScope) {
 		{
 			description:
 				"Answer a question about your company's sales (amounts in PKR). Use this for revenue, products, categories, cities, customers or order sizes. Pick the closest question: monthly_revenue, orders_per_month, average_order_value, largest_orders, top_products (10 by revenue), revenue_by_category, revenue_by_city, best_customers (10 by revenue), repeat_customers (more than one order), inactive_customers (no order in the 30 days before the latest one). It cannot run other queries.",
-			inputSchema: z.object({ question: z.enum(questionNames) }),
+			inputSchema: z.strictObject({ question: z.enum(questionNames) }),
 			outputSchema: z.object({
 				question: z.string(),
 				rows: z.array(z.record(z.string(), z.unknown())),

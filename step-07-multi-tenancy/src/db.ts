@@ -1,14 +1,14 @@
-import { env } from "cloudflare:workers";
 import { Client } from "pg";
+import { databaseFor, type DatabaseChoice } from "./tenant-router";
 
 // orgId comes from the verified token (UserScope), never from tool input.
 // connectionString is only for tests, which run the same queries as another role.
-export type TenantCtx = { orgId: string; connectionString?: string };
+export type TenantCtx = DatabaseChoice & { orgId: string };
 
 // The only way to the business database: one client and one transaction per call.
 export async function forTenant<T>(ctx: TenantCtx, run: (client: Client) => Promise<T>): Promise<T> {
 	const client = new Client({
-		connectionString: ctx.connectionString ?? env.HYPERDRIVE.connectionString,
+		connectionString: databaseFor(ctx),
 		connectionTimeoutMillis: 10_000,
 	});
 	let closing = false;

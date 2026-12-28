@@ -2,6 +2,8 @@ import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { forTenant, type TenantCtx } from "../db";
 import { fail, ok } from "../result";
+import type { UserScope } from "../scope";
+import { can } from "../tenant";
 
 // Strict: an unknown field, such as a price or a company id, is rejected.
 export const createOrderInput = z.strictObject({
@@ -82,7 +84,7 @@ export async function createOrder(ctx: TenantCtx, input: z.infer<typeof createOr
 	}
 }
 
-export function registerCreateOrder(server: McpServer, ctx: TenantCtx) {
+export function registerCreateOrder(server: McpServer, ctx: UserScope) {
 	server.registerTool(
 		"create_order",
 		{
@@ -102,6 +104,9 @@ export function registerCreateOrder(server: McpServer, ctx: TenantCtx) {
 				openWorldHint: false,
 			},
 		},
-		async (input) => createOrder(ctx, input),
+		async (input) =>
+			can(ctx, "orders:write")
+				? createOrder(ctx, input)
+				: fail("FORBIDDEN", "403 Forbidden: your role may not create orders.", "Ask an admin.", false),
 	);
 }

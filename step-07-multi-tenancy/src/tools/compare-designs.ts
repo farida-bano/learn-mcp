@@ -33,7 +33,7 @@ export function compareDesigns(server: McpServer, scope: UserScope) {
 		{
 			description:
 				"Run one business question on both the old spreadsheet (staging.flat_sales) and the normalized tables, and report the rows that differ plus the spreadsheet's anomalies. Use this when the user asks why old and new figures differ, why a customer had two cities, or what normalization fixed. For an ordinary sales figure use answer_business_question. revenue_by_city and best_customers show the city problem.",
-			inputSchema: z.object({ question: z.enum(questionNames) }),
+			inputSchema: z.strictObject({ question: z.enum(questionNames) }),
 			outputSchema: z.object({
 				question: z.string(),
 				same: z.boolean(),

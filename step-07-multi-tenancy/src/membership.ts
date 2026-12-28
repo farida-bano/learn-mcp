@@ -9,5 +9,3 @@ export async function findRole(userId: string, orgId: string): Promise<string | 
 		.first<{ role: string }>();
 	return row?.role ?? null;
 }
-
-export const isAdmin = (role: string) => role.split(",").includes("admin");

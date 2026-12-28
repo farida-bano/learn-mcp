@@ -4,7 +4,7 @@ import { requireMcpAuth } from "@better-auth/mcp";
 import { createMcpHandler } from "agents/mcp/server";
 import { createAuth } from "./auth";
 import { authPage } from "./auth-pages";
-import { findRole } from "./membership";
+import { resolveTenant } from "./tenant";
 import type { UserScope } from "./scope";
 import { registerTools } from "./tools";
 
@@ -37,9 +37,9 @@ export default {
 				auth,
 				async (verified, claims) => {
 					const { sub: userId, org_id: orgId } = claims;
-					const role =
-						userId && typeof orgId === "string" ? await findRole(userId, orgId) : null;
-					if (!userId || typeof orgId !== "string" || !role) {
+					const context =
+						userId && typeof orgId === "string" ? await resolveTenant(userId, orgId) : null;
+					if (!context) {
 						return new Response("403 Forbidden: you are not a member of this company", {
 							status: 403,
 						});
@@ -49,7 +49,7 @@ export default {
 							token: "",
 							clientId: typeof claims.azp === "string" ? claims.azp : "",
 							scopes: [],
-							extra: { scope: { userId, orgId, role } satisfies UserScope },
+							extra: { scope: context satisfies UserScope },
 						},
 					});
 				},

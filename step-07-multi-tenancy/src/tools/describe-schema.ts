@@ -27,7 +27,7 @@ export function describeSchema(server: McpServer, scope: UserScope) {
 		{
 			description:
 				"List the sales database's tables, columns and keys. Use this when the user asks how the data is organised, what is stored, or how tables connect. staging.flat_sales is the old spreadsheet; the public tables are the current design. It returns no sales figures.",
-			inputSchema: z.object({}),
+			inputSchema: z.strictObject({}),
 			outputSchema: z.object({
 				tables: z.array(
 					z.object({

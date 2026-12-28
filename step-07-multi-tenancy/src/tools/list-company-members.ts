@@ -3,7 +3,7 @@ import { env } from "cloudflare:workers";
 import { z } from "zod";
 import { fail, ok } from "../result";
 import type { UserScope } from "../scope";
-import { isAdmin } from "../membership";
+import { can } from "../tenant";
 
 export function listCompanyMembers(server: McpServer, scope: UserScope) {
 	server.registerTool(
@@ -13,11 +13,11 @@ export function listCompanyMembers(server: McpServer, scope: UserScope) {
 			outputSchema: z.object({
 				members: z.array(z.object({ name: z.string(), email: z.string(), role: z.string() })),
 			}),
-			inputSchema: z.object({}),
+			inputSchema: z.strictObject({}),
 			annotations: { readOnlyHint: true },
 		},
 		async () => {
-			if (!isAdmin(scope.role)) {
+			if (!can(scope, "members:list")) {
 				return fail(
 					"FORBIDDEN",
 					"403 Forbidden: only a company admin can list members.",

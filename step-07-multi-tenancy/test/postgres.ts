@@ -1,5 +1,5 @@
-// A throwaway Postgres that this test run owns: created, migrated, then deleted.
-// Needs initdb and pg_ctl on PATH (macOS: brew install postgresql@17).
+// Two throwaway Postgres servers for one test run: the shared database and an
+// enterprise one. Needs initdb and pg_ctl on PATH (brew install postgresql@17).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
@@ -16,12 +16,13 @@ const freePort = () =>
 		});
 	});
 
-export default async function setup(project: TestProject) {
+const run = (command: string, args: string[]) => execFileSync(command, args, { stdio: "ignore" });
+
+// A separate server each, because roles belong to the whole server.
+async function start() {
 	const folder = mkdtempSync(join(tmpdir(), "learn-mcp-pg-"));
 	const data = join(folder, "data");
 	const port = await freePort();
-	const run = (command: string, args: string[]) =>
-		execFileSync(command, args, { stdio: "ignore" });
 	const stop = () => {
 		run("pg_ctl", ["-D", data, "-m", "immediate", "stop"]);
 		rmSync(folder, { recursive: true, force: true });
@@ -44,14 +45,27 @@ export default async function setup(project: TestProject) {
 		stop();
 		throw error;
 	}
-	project.provide("databaseUrl", url);
-	project.provide("appUrl", `postgres://stockroom_app:test@127.0.0.1:${port}/postgres`);
-	return stop;
+	return { url, appUrl: `postgres://stockroom_app:test@127.0.0.1:${port}/postgres`, stop };
+}
+
+export default async function setup(project: TestProject) {
+	const shared = await start();
+	const enterprise = await start();
+	project.provide("databaseUrl", shared.url);
+	project.provide("appUrl", shared.appUrl);
+	project.provide("enterpriseUrl", enterprise.url);
+	project.provide("enterpriseAppUrl", enterprise.appUrl);
+	return () => {
+		shared.stop();
+		enterprise.stop();
+	};
 }
 
 declare module "vite-plus/test" {
 	interface ProvidedContext {
 		databaseUrl: string;
 		appUrl: string;
+		enterpriseUrl: string;
+		enterpriseAppUrl: string;
 	}
 }

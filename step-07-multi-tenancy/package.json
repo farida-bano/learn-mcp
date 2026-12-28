@@ -7,6 +7,7 @@
 		"build": "cf build",
 		"deploy": "cf deploy",
 		"migrate": "node --env-file=.env.migrate scripts/migrate.ts",
+		"migrate:all": "node --env-file=.env.migrate scripts/migrate-all.ts",
 		"seed": "node --env-file=.env.migrate scripts/seed-org.ts",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
