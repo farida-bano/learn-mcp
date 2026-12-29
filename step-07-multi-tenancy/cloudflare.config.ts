@@ -12,6 +12,8 @@ export default defineConfig({
 		env: {
 			// Auth data only: users, sessions, companies and OAuth clients.
 			DB: bindings.d1({ id: "2ab8205f-1517-4fd1-a2d9-773b678af5be" }),
+			// A short-lived cache of company settings, keyed by company.
+			SETTINGS: bindings.kv({ id: "d2e01ffebead41abb8c74592ef6a4472" }),
 			// Business data in Neon, through Hyperdrive as stockroom_app, caching off.
 			// Local dev reads CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
 			// from the shell or .env (the dev branch).

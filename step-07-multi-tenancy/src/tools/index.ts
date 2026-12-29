@@ -7,8 +7,10 @@ import { listCompanyMembers } from "./list-company-members";
 import { registerListOrders } from "./list-orders";
 import { registerSalesSummary } from "./get-sales-summary";
 import { registerCreateOrder } from "./create-order";
+import { registerCompanySettings } from "./company-settings";
+import { registerMemberTools } from "./members";
 
-export function registerTools(server: McpServer, scope: UserScope) {
+export function registerTools(server: McpServer, scope: UserScope, origin: string) {
 	describeSchema(server, scope);
 	answerBusinessQuestion(server, scope);
 	compareDesigns(server, scope);
@@ -16,4 +18,6 @@ export function registerTools(server: McpServer, scope: UserScope) {
 	registerListOrders(server, scope);
 	registerSalesSummary(server, scope);
 	registerCreateOrder(server, scope);
+	registerCompanySettings(server, scope);
+	registerMemberTools(server, scope, origin);
 }

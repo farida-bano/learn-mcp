@@ -105,6 +105,7 @@ export async function connect(email: string) {
 		token: tokens.access_token,
 		userId: row!.userId,
 		orgId: row!.orgId,
+		cookie, // the browser session, for trying the server's own pages
 		refresh: async () =>
 			(
 				await tokenRequest({

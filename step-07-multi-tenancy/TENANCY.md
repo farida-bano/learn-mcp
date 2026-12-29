@@ -54,12 +54,43 @@ Based on the step 06 code, which step 07 will copy.
 
 No tool takes `org_id` or `user_id` as input, and none will.
 
+## Company settings and invitations (instruction 5)
+
+- Settings live in `company_settings` (Neon, RLS) and are cached in KV under
+  `tenantKey(ctx, "settings")` for at most 5 minutes. An update deletes the key, but KV can
+  serve the old value elsewhere for about a minute.
+- The server sends no email. An invitation is accepted only by a signed-in user whose
+  **verified** email matches it. Sign-up does not verify email, so today the operator must
+  verify a user by hand in D1. Do not loosen this: anyone can register any address.
+- `invite_member` and `remove_member` write through Better Auth's database adapter and check
+  the caller's admin role themselves. A company keeps at least one admin.
+
 ## Open items
 
 - Where the `tenants` table lives. Proposal: D1, because the router needs it before it can pick a
   business database. It holds `org_id`, `tier` and the binding name, never a connection string.
 - A removed member's token stays signed until it expires; the per-request membership check refuses it.
-- Cross-tenant test results: to be added (instruction 7).
+- Cross-tenant test results: see below.
+
+## Cross-tenant tests (`test/tenancy/`)
+
+Company A (shared tier) attacks company B (dedicated database) and company C (a neighbour in
+the shared database). Run with `npm test`. **Result, 28 December 2026: all 9 cross-tenant tests passed (74 of 74 in the whole suite), on
+two local Postgres servers. Not run against Neon.**
+
+| Attempt | Expected | Result |
+| --- | --- | --- |
+| Every tool, every question and grouping, as A | No B or C data | passed |
+| `org_id` of B added to each tool | Rejected | passed |
+| Guessed customer, product, order id and cursor | Nothing found, nothing written | passed |
+| Resources, note URIs and prompts | None exist; reads fail | passed |
+| KV and Durable Object names | Differ per company (names only; no KV yet) | passed |
+| `SELECT` with no `WHERE`, as the Worker's role | Only A's rows; none from B's database | passed |
+| Switch to B, or edit `org_id` in the token | Refused; 401 | passed |
+| Call every tool after removal | 403 | passed |
+
+Not covered, because they are not built yet: company settings and the KV cache, invitations
+and member removal tools, and SSO.
 
 ## Sources read
 

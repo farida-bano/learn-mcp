@@ -11,8 +11,9 @@ import { registerTools } from "./tools";
 function createServer({ authInfo }: { authInfo?: AuthInfo }): McpServer {
 	const scope = authInfo?.extra?.scope as UserScope | undefined;
 	if (!scope) throw new Error("Unauthenticated request reached the MCP server");
+	const origin = authInfo!.extra!.origin as string;
 	const server = new McpServer({ name: "learn-mcp-step-07", version: "1.0.0" });
-	registerTools(server, scope);
+	registerTools(server, scope, origin);
 	return server;
 }
 
@@ -49,7 +50,7 @@ export default {
 							token: "",
 							clientId: typeof claims.azp === "string" ? claims.azp : "",
 							scopes: [],
-							extra: { scope: context satisfies UserScope },
+							extra: { scope: context satisfies UserScope, origin },
 						},
 					});
 				},

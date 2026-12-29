@@ -13,10 +13,15 @@ export type TenantContext = {
 	requestId: string;
 };
 
-export type Permission = "data:read" | "orders:write" | "members:list";
+export type Permission =
+	| "data:read"
+	| "orders:write"
+	| "members:list"
+	| "members:manage"
+	| "settings:write";
 
 const grants: Record<string, Permission[]> = {
-	admin: ["data:read", "orders:write", "members:list"],
+	admin: ["data:read", "orders:write", "members:list", "members:manage", "settings:write"],
 	member: ["data:read", "orders:write"],
 };
 

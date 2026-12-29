@@ -22,6 +22,24 @@ const follow = (data) => {
 `;
 
 const pages: Record<string, { title: string; body: string; script: string }> = {
+	"/invitations": {
+		title: "Your invitations",
+		body: `<div id="list"></div><p><a href="/login">Sign in</a> first, then reload this page.</p>`,
+		script: `api("/organization/list-user-invitations").then((invitations) => {
+	for (const invitation of invitations || []) {
+		if (invitation.status !== "pending") continue;
+		const button = document.createElement("button");
+		button.textContent = "Join " + (invitation.organizationName || "the company") + " as " + invitation.role;
+		button.onclick = async () => {
+			if (await api("/organization/accept-invitation", { invitationId: invitation.id })) {
+				$("message").textContent = "Joined. Reconnect the connector to choose this company.";
+				button.remove();
+			}
+		};
+		$("list").append(button);
+	}
+});`,
+	},
 	"/login": {
 		title: "Sign in",
 		body: `<form id="form">
@@ -58,7 +76,7 @@ const pages: Record<string, { title: string; body: string; script: string }> = {
 		title: "Allow access",
 		body: `<p id="what"></p><button id="yes">Allow</button> <button id="no">Deny</button>`,
 		script: `const params = new URLSearchParams(location.search);
-$("what").textContent = "Client " + params.get("client_id") + " wants to read and change your notes. You will be sent back to " + params.get("redirect_uri");
+$("what").textContent = "Client " + params.get("client_id") + " wants to read and change your company's data. You will be sent back to " + params.get("redirect_uri");
 $("yes").onclick = async () => follow(await api("/oauth2/consent", { accept: true }));
 $("no").onclick = async () => follow(await api("/oauth2/consent", { accept: false }));`,
 	},

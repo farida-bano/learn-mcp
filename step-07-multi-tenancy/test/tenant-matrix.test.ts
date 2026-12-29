@@ -14,6 +14,7 @@ const A = "matrix-a";
 const B = "matrix-b";
 const TABLES = [
 	"public.categories",
+	"public.company_settings",
 	"public.customers",
 	"public.order_items",
 	"public.orders",
@@ -55,6 +56,7 @@ beforeAll(async () => {
 	await db.query("BEGIN");
 	await copyDemo(db, A);
 	await copyDemo(db, B);
+	await db.query(`INSERT INTO public.company_settings (org_id) VALUES ('${A}'), ('${B}')`);
 	// Make B's rows recognisable and the newest, so a leak lands on the first page.
 	await db.query(`UPDATE public.customers SET name = 'B-ONLY ' || customer_id,
 		email = 'b-only-' || customer_id || '@example.com' WHERE org_id = '${B}'`);

@@ -37,7 +37,7 @@ export function authPlugins(
 		// Client ID Metadata Documents: the client's ID is a URL describing it.
 		cimd({ fetchClientMetadataResource, metadataProfile: "mcp-2026-07-28" }),
 		// Companies and roles. Whoever creates a company is its admin.
-		organization({ creatorRole: "admin" }),
+		organization({ creatorRole: "admin", requireEmailVerificationOnInvitation: true }),
 	] as const;
 }
 

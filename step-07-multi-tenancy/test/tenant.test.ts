@@ -103,7 +103,7 @@ describe("the company comes only from the token", () => {
 		const { result } = (await response.json()) as {
 			result: { tools: { name: string; inputSchema: Record<string, any> }[] };
 		};
-		expect(result.tools).toHaveLength(7);
+		expect(result.tools).toHaveLength(12);
 		for (const tool of result.tools) {
 			for (const field of Object.keys(tool.inputSchema.properties ?? {})) {
 				expect(field, tool.name).not.toMatch(/^(org|user)_?id$/i);
