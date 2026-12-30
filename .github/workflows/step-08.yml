@@ -1,0 +1,36 @@
+name: step-08 retrieval
+
+on:
+  push:
+    paths: ["step-08-semantic-search-pgvector/**", ".github/workflows/step-08.yml"]
+  pull_request:
+    paths: ["step-08-semantic-search-pgvector/**", ".github/workflows/step-08.yml"]
+
+permissions:
+  contents: read
+
+  eval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          # A throwaway database that only this job can reach.
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    env:
+      MIGRATE_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      EMBEDDER: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node scripts/migrate.ts
+      - run: npm run eval:retrieval
