@@ -1,0 +1,11 @@
+# Copy this file to .dev.vars and use your own random value. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+# Three other git-ignored files:
+# .env          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=<dev branch, stockroom_app, direct>
+# .env.migrate  MIGRATE_DATABASE_URL=<owner role, direct>
+#               MIGRATE_DATABASE_URL_ENTERPRISE=<owner role of the enterprise database, direct>
+# .env.embed    Only for `npm run embed`. Not CLOUDFLARE_* names, which cf would also use.
+#               WORKERS_AI_ACCOUNT_ID=<your account ID>
+#               WORKERS_AI_API_TOKEN=<token with Workers AI Read and Edit only>
+#               COMPANY_A_ORG_ID=<your shared company's ID>
+#               COMPANY_B_ORG_ID=<your enterprise company's ID>
