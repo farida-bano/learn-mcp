@@ -83,6 +83,7 @@ const everyTool: [string, Record<string, unknown>][] = [
 	["create_order", { customer_email: "bilal@example.com", items: [{ product: "Stapler", quantity: 1 }] }],
 	["search_sales_policy", { question: "What discount is allowed?" }],
 	["find_products", { query: "something to seal parcels" }],
+	["add_policy_document", { title: "Returns", file_name: "returns.md", text: "1. Keep the invoice." }],
 ];
 
 beforeAll(async () => {

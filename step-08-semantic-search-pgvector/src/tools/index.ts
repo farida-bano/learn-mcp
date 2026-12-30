@@ -9,6 +9,7 @@ import { registerSalesSummary } from "./get-sales-summary";
 import { registerCreateOrder } from "./create-order";
 import { registerCompanySettings } from "./company-settings";
 import { registerMemberTools } from "./members";
+import { registerPolicyDocuments } from "./policy-documents";
 import { registerSearchTools } from "./search";
 
 export function registerTools(server: McpServer, scope: UserScope, origin: string) {
@@ -22,4 +23,5 @@ export function registerTools(server: McpServer, scope: UserScope, origin: strin
 	registerCompanySettings(server, scope);
 	registerMemberTools(server, scope, origin);
 	registerSearchTools(server, scope);
+	registerPolicyDocuments(server, scope);
 }

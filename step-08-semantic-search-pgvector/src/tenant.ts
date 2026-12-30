@@ -18,10 +18,18 @@ export type Permission =
 	| "orders:write"
 	| "members:list"
 	| "members:manage"
-	| "settings:write";
+	| "settings:write"
+	| "policies:write";
 
 const grants: Record<string, Permission[]> = {
-	admin: ["data:read", "orders:write", "members:list", "members:manage", "settings:write"],
+	admin: [
+		"data:read",
+		"orders:write",
+		"members:list",
+		"members:manage",
+		"settings:write",
+		"policies:write",
+	],
 	member: ["data:read", "orders:write"],
 };
 
