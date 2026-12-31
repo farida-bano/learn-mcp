@@ -11,16 +11,16 @@ export default defineConfig({
 		entrypoint,
 		env: {
 			// Auth data only: users, sessions, companies and OAuth clients.
-			DB: bindings.d1({ id: "REPLACE-WITH-STEP-08-D1-ID" }),
+			DB: bindings.d1({ id: "67f88d50-e47a-4c78-a705-902b2d3992cd" }),
 			// A short-lived cache of company settings, keyed by company.
-			SETTINGS: bindings.kv({ id: "REPLACE-WITH-STEP-08-KV-ID" }),
+			SETTINGS: bindings.kv({ id: "29673379235548eb9e7b52678b311f4b" }),
 			// Business data in Neon, through Hyperdrive as stockroom_app, caching off.
 			// Local dev reads CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
 			// from the shell or .env (the dev branch).
-			HYPERDRIVE: bindings.hyperdrive({ id: "REPLACE-WITH-STEP-08-HYPERDRIVE-ID" }),
+			HYPERDRIVE: bindings.hyperdrive({ id: "6ccf445a756e4baca808ad542e6c0758" }),
 			// An enterprise company's own database, in its own Neon project.
 			HYPERDRIVE_ENTERPRISE: bindings.hyperdrive({
-				id: "REPLACE-WITH-STEP-08-ENTERPRISE-HYPERDRIVE-ID",
+				id: "78a178e65b524bb7a1f83e6d0d451701",
 			}),
 			// Embeddings (bge-m3). Workers AI has no local version, so dev calls Cloudflare.
 			AI: bindings.ai({ dev: { remote: true } }),
