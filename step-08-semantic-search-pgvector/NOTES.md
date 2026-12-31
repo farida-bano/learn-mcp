@@ -1,0 +1,64 @@
+# Step 08 notes: Search by meaning with pgvector
+
+Live server: https://learn-mcp-step-08.bano32086.workers.dev/mcp
+Route: Semester edition / On my own / FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+Defence video:
+
+## What I built and how to run it
+
+The step 7 multi-company sales server can now search by meaning.
+
+- `search_sales_policy` returns up to three policy rules with document and line, or abstains.
+- `find_products` finds products by what they are for, and matches product codes exactly.
+- `add_policy_document` lets a company admin add or replace a policy.
+- Embeddings come from `@cf/baai/bge-m3` (1,024 numbers) and are stored in Neon under forced row-level security.
+
+Run from `step-08-semantic-search-pgvector/`:
+
+```bash
+export PATH="/Applications/Postgres.app/Contents/Versions/17/bin:$PATH"
+npm test
+npm run typecheck
+npm run migrate:all       # needs .env.migrate
+npm run eval:retrieval    # needs .env.migrate and .env.embed
+npm run embed             # also needs both company IDs in .env.embed
+```
+
+## Retrieval results (bge-m3)
+
+| Measure | Result |
+| --- | --- |
+| Expected rule found in the top three | 10/10 |
+| Correct abstentions | 2/2 |
+| Product codes, meaning only (threshold 0.5) | 2/3 |
+| Product codes, with exact code match | 3/3 |
+| Policy threshold | 0.55 |
+| Product threshold | 0.5 |
+
+CI uses a word-counting test embedder, with minimums of 8/10 found and 2/2 abstentions. It checks the wiring, not the quality of the real model.
+
+## My decisions
+
+- One numbered rule is one passage, so each answer can cite a line.
+- Threshold 0.55: at 0.5 the Wi-Fi question was not rejected.
+- Added exact product-code matching because meaning search missed `ST26`.
+- Company A allows a 15% discount without approval and company B 10% (made-up rules).
+
+## Not done yet
+
+- Connect the server in Claude and ChatGPT, and sign up both companies.
+- Load the policies with `npm run embed`.
+- HNSW index, `EXPLAIN` and cost estimate.
+- Screenshots `claude.png` and `chatgpt.png`.
+- Defence video, `step-08-done` tag and the submission form.
+
+## Practice
+
+Practice:
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
