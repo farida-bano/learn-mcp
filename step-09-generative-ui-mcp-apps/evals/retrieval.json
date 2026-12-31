@@ -1,0 +1,25 @@
+{
+	"minimums": {
+		"test-lexicon-v1": { "found": 8, "abstained": 2 },
+		"@cf/baai/bge-m3": { "found": 10, "abstained": 2, "codes": 3 }
+	},
+	"questions": [
+		{ "company": "a", "question": "Can I give a 15% discount to a new customer?", "expected": { "document": "discounts", "line": 3 } },
+		{ "company": "a", "question": "Do bulk buyers get a better price?", "expected": { "document": "discounts", "line": 5 } },
+		{ "company": "a", "question": "They opened the box. Can it come back?", "expected": { "document": "returns", "line": 4 } },
+		{ "company": "a", "question": "How long do they have to return something?", "expected": { "document": "returns", "line": 3 } },
+		{ "company": "a", "question": "How many days do they have to pay?", "expected": { "document": "credit-terms", "line": 4 } },
+		{ "company": "a", "question": "How do I reset the Wi-Fi?", "expected": "abstain" },
+		{ "company": "b", "question": "Can I give a 15% discount to a new customer?", "expected": { "document": "discounts", "line": 3 } },
+		{ "company": "b", "question": "Who can approve a bigger discount?", "expected": { "document": "discounts", "line": 4 } },
+		{ "company": "b", "question": "Can a damaged item be exchanged?", "expected": { "document": "returns", "line": 5 } },
+		{ "company": "b", "question": "Do we refund money or give store credit?", "expected": { "document": "returns", "line": 6 } },
+		{ "company": "b", "question": "What happens if a payment is late?", "expected": { "document": "credit-terms", "line": 5 } },
+		{ "company": "b", "question": "What is the weather today?", "expected": "abstain" }
+	],
+	"product_codes": [
+		{ "company": "a", "question": "Do we sell item BP07?", "product": "Ballpoint Pens" },
+		{ "company": "a", "question": "What is the price of ST26?", "product": "Stapler" },
+		{ "company": "b", "question": "Is LP58 in our catalogue?", "product": "Label Printer" }
+	]
+}
