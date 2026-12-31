@@ -49,9 +49,16 @@ CI uses a word-counting test embedder, with minimums of 8/10 found and 2/2 abste
 
 - Connect the server in Claude and ChatGPT, and sign up both companies.
 - Load the policies with `npm run embed`.
-- HNSW index, `EXPLAIN` and cost estimate.
 - Screenshots `claude.png` and `chatgpt.png`.
 - Defence video, `step-08-done` tag and the submission form.
+
+## Index and cost
+
+- `EXPLAIN` with 10 sample passages: Postgres chose a sequential scan (0.27 ms) by itself.
+- With sequential scan and sort turned off, it used `policy_passages_embedding_hnsw` (0.14 ms). This shows the index works, not that it is needed yet.
+- The index starts to matter with many thousands of rows. It is approximate, so results per company must be checked then.
+- Storage: about 4.2 MB per 1,000 passages before indexes; about 10 MB with the index (estimate).
+- Workers AI: about 30,000 tokens, or 32 neurons, per 1,000 short passages (estimate; 10,000 neurons a day are free).
 
 ## Practice
 
