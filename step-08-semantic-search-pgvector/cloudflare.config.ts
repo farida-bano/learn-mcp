@@ -17,7 +17,7 @@ export default defineConfig({
 			// Business data in Neon, through Hyperdrive as stockroom_app, caching off.
 			// Local dev reads CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
 			// from the shell or .env (the dev branch).
-			HYPERDRIVE: bindings.hyperdrive({ id: "6ccf445a756e4baca808ad542e6c0758" }),
+			HYPERDRIVE: bindings.hyperdrive({ id: "d81a5a3b878e4dbdbdc8717e1a4b0cf4" }),
 			// An enterprise company's own database, in its own Neon project.
 			HYPERDRIVE_ENTERPRISE: bindings.hyperdrive({
 				id: "78a178e65b524bb7a1f83e6d0d451701",
