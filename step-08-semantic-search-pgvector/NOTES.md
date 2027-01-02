@@ -47,9 +47,8 @@ CI uses a word-counting test embedder, with minimums of 8/10 found and 2/2 abste
 
 ## Not done yet
 
-- Connect the server in Claude, and sign up the second (enterprise) company.
+- Sign up the second (enterprise) company.
 - Load the full policies for both companies with `npm run embed`.
-- Screenshot `claude.png`.
 - `step-08-done` tag and the submission form.
 
 ## Tested in ChatGPT (1 January 2027)
@@ -57,6 +56,10 @@ CI uses a word-counting test embedder, with minimums of 8/10 found and 2/2 abste
 - Added a one-rule discount policy with `add_policy_document`.
 - `search_sales_policy` answered the 15% question and cited `discounts.md`, line 1. See `chatgpt.png`.
 - Problem found: every database call failed with `28P01` (wrong password) in `wrangler tail`. A new Hyperdrive config with a new password fixed it.
+
+## Tested in Claude
+
+- The same account and policy: `search_sales_policy` answered the 15% question. See `claude.png`.
 
 ## Index and cost
 
