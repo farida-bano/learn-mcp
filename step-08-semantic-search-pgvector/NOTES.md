@@ -1,9 +1,9 @@
 # Step 08 notes: Search by meaning with pgvector
 
 Live server: https://learn-mcp-step-08.bano32086.workers.dev/mcp
-Route: Semester edition / On my own / FDE Hackathon
-Hours: in class ___ · at home ___ · total ___
-Defence video:
+Route: FDE Hackathon
+Hours: in class ___ · at home 3–4 · total ___
+Defence video: https://youtu.be/-EmnhC1IGV0
 
 ## What I built and how to run it
 
@@ -50,7 +50,7 @@ CI uses a word-counting test embedder, with minimums of 8/10 found and 2/2 abste
 - Connect the server in Claude, and sign up the second (enterprise) company.
 - Load the full policies for both companies with `npm run embed`.
 - Screenshot `claude.png`.
-- Defence video, `step-08-done` tag and the submission form.
+- `step-08-done` tag and the submission form.
 
 ## Tested in ChatGPT (1 January 2027)
 
@@ -72,6 +72,6 @@ Practice:
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Search by meaning.
+- What was hard, and how I got past it: Debugging and database connection were difficult, but I solved problems through practice, research and guidance.
+- What I will learn next on my own: I want to learn advanced MCP, AI agents and build useful real-world applications.
